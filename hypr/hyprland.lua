@@ -1,6 +1,6 @@
 local home   = os.getenv("HOME")
 local hypr   = home .. "/.config/hypr"
-package.path = package.path .. ";" .. home .. "/.config/caelestia/?.lua"
+package.path = package.path .. ";" .. home .. "/.config/kiite/?.lua"
 
 -- Create a file if it doesn't exist, optionally with initial content
 local function maybe_create(file, content)
@@ -42,11 +42,8 @@ end
 maybe_copy(hypr .. "/scheme/default.lua", hypr .. "/scheme/current.lua")
 
 -- User variables
-local overrides = maybe_create(
-    home .. "/.config/caelestia/hypr-vars.lua",
-    "return {}\n"
-) and require("hypr-vars") or {}
-
+-- maybe_create(home .. "/.config/kiite/hypr-vars.lua", "return {}\n")
+local overrides = require("hypr-vars")
 if type(overrides) == "table" then
     local vars = require("variables")
     for k, v in pairs(overrides) do
@@ -76,6 +73,5 @@ require("hyprland.gestures")
 require("hyprland.keybinds")
 
 -- User configs
-if maybe_create(home .. "/.config/caelestia/hypr-user.lua") then
-    require("hypr-user")
-end
+-- maybe_create(home .. "/.config/kiite/hypr-user.lua")
+require("hypr-user")
