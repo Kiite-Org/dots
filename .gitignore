@@ -19,3 +19,5 @@
 /kiite/*.json
 /kiite/*.lua
 /kiite/user-config.fish
+/kiite/templates
+bibata/
